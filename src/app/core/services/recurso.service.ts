@@ -20,7 +20,6 @@ export class RecursoService {
     return this.http.get<Recurso[]>(this.API);
   }
 
-  // Novo: Buscar por ID para edição
   buscarPorId(id: number): Observable<Recurso> {
     return this.http.get<Recurso>(`${this.API}/${id}`);
   }
@@ -29,7 +28,6 @@ export class RecursoService {
     return this.http.post<Recurso>(this.API, recurso);
   }
 
-  // Novo: Atualizar (PUT)
   atualizar(id: number, recurso: Recurso): Observable<Recurso> {
     return this.http.put<Recurso>(`${this.API}/${id}`, recurso);
   }

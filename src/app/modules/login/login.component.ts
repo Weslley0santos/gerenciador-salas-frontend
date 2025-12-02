@@ -28,7 +28,7 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 })
 export class LoginComponent {
   loginForm: FormGroup;
-  hidePassword = true; // Controle para mostrar/ocultar senha
+  hidePassword = true;
 
   constructor(
     private fb: FormBuilder,
@@ -47,13 +47,11 @@ export class LoginComponent {
     if (this.loginForm.valid) {
       this.authService.login(this.loginForm.value).subscribe({
         next: () => {
-          // Se der certo, navega para a página inicial (que criaremos depois)
-          // Por enquanto, vamos apenas avisar
+
           this.snackBar.open('Login realizado com sucesso!', 'OK', { duration: 3000 });
           this.router.navigate(['/home']);
         },
         error: (err) => {
-          // Feedback de erro visual (Requisito da prova)
           this.snackBar.open('Erro ao logar: Verifique usuário e senha', 'Fechar', { duration: 5000 });
         }
       });

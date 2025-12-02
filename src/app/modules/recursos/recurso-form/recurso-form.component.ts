@@ -37,12 +37,10 @@ export class RecursoFormComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // Verifica se existe um ID na URL (ex: /recursos/editar/1)
     const id = this.route.snapshot.paramMap.get('id');
     if (id) {
       this.isEdicao = true;
       this.idRecurso = +id;
-      // Busca os dados e preenche o formulário
       this.recursoService.buscarPorId(this.idRecurso).subscribe(dados => {
         this.form.patchValue(dados);
       });
@@ -52,13 +50,11 @@ export class RecursoFormComponent implements OnInit {
   onSubmit(): void {
     if (this.form.valid) {
       if (this.isEdicao && this.idRecurso) {
-        // MODO EDIÇÃO
         this.recursoService.atualizar(this.idRecurso, this.form.value).subscribe({
           next: () => this.sucesso('Recurso atualizado com sucesso!'),
           error: () => this.erro('Erro ao atualizar recurso.')
         });
       } else {
-        // MODO CRIAÇÃO
         this.recursoService.criar(this.form.value).subscribe({
           next: () => this.sucesso('Recurso criado com sucesso!'),
           error: () => this.erro('Erro ao criar recurso.')

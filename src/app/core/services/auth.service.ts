@@ -1,13 +1,11 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, tap } from 'rxjs';
-import { environment } from '../../../environments/environment'; // <-- Importação do environment
-
+import { environment } from '../../../environments/environment';
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  // Agora usamos a variável do environment em vez de texto fixo
   private readonly API_URL = `${environment.apiUrl}/auth`;
 
   constructor(private http: HttpClient) { }
@@ -33,4 +31,7 @@ export class AuthService {
   logout(): void {
     localStorage.removeItem('auth_token');
   }
+}
+
+export class Auth {
 }

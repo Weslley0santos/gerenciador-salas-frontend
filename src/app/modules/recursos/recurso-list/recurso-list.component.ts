@@ -32,23 +32,22 @@ export class RecursoListComponent implements OnInit {
   constructor(
     private recursoService: RecursoService,
     private snackBar: MatSnackBar,
-    private cd: ChangeDetectorRef // <-- Injeção do Detector de Mudanças
+    private cd: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
-    console.log('Iniciando o componente de lista...'); // Debug
+    console.log('Iniciando o componente de lista...');
     this.carregarRecursos();
   }
 
   carregarRecursos(): void {
     this.recursoService.listar().subscribe({
       next: (dados) => {
-        console.log('Dados recebidos da API:', dados); // Debug: Veja se aparece no F12
+        console.log('Dados recebidos da API:', dados);
 
         // 1. Atualiza os dados
         this.recursos = dados;
 
-        // 2. Força o Angular a verificar e atualizar a tela AGORA
         this.cd.detectChanges();
       },
       error: (erro) => {

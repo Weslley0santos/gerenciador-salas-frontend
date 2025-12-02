@@ -3,14 +3,13 @@ import { inject } from '@angular/core';
 import { AuthService } from '../services/auth.service';
 
 export const authGuard: CanActivateFn = (route, state) => {
-  // Injeta as dependências (NOVO Padrão Angular 17+)
   const authService = inject(AuthService);
   const router = inject(Router);
 
   if (authService.isLogged()) {
-    return true; // Usuário logado, pode passar
+    return true;
   } else {
-    router.navigate(['/login']); // Não logado, manda pro login
+    router.navigate(['/login']);
     return false;
   }
 };

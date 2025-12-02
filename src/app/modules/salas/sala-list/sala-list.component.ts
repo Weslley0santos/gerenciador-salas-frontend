@@ -2,7 +2,6 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core'; // <-- Imp
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
-// Imports do Material
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -10,7 +9,6 @@ import { MatCardModule } from '@angular/material/card';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
 
-// Nossos Imports
 import { SalaService, Sala } from '../../../core/services/sala.service';
 import { NavigationComponent } from '../../../shared/components/navigation/navigation.component';
 
@@ -38,7 +36,7 @@ export class SalaListComponent implements OnInit {
   constructor(
     private salaService: SalaService,
     private snackBar: MatSnackBar,
-    private cd: ChangeDetectorRef // <-- Injeção para forçar atualização
+    private cd: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
@@ -48,12 +46,9 @@ export class SalaListComponent implements OnInit {
   carregarSalas(): void {
     this.salaService.listar().subscribe({
       next: (dados) => {
-        console.log('Salas carregadas:', dados); // Debug no Console
-
-        // 1. Cria uma nova referência do array para a tabela perceber
+        console.log('Salas carregadas:', dados);
         this.salas = [...dados];
 
-        // 2. Força a detecção de mudanças na hora
         this.cd.detectChanges();
       },
       error: (err) => {

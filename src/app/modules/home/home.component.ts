@@ -8,7 +8,6 @@ import { RouterModule } from '@angular/router';
 @Component({
   selector: 'app-home',
   standalone: true,
-  // Importante: Importar NavigationComponent e Módulos usados no HTML
   imports: [
     NavigationComponent,
     MatCardModule,
@@ -16,9 +15,12 @@ import { RouterModule } from '@angular/router';
     MatIconModule,
     RouterModule
   ],
-  templateUrl: './home.component.html', // Verifique se o nome bate com o arquivo
-  styleUrl: './home.component.scss'     // Verifique se o nome bate com o arquivo
+  templateUrl: './home.component.html',
+  styleUrl: './home.component.scss'
 })
 export class HomeComponent {
 
+}
+
+export class Home {
 }

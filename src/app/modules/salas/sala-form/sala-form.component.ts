@@ -46,25 +46,21 @@ export class SalaFormComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // 1. Carrega a lista de todos os recursos (para o Select)
     this.recursoService.listar().subscribe(dados => this.listaRecursos = dados);
 
-    // 2. Verifica se é edição
     const id = this.route.snapshot.paramMap.get('id');
     if (id) {
       this.isEdicao = true;
       this.idSala = +id;
 
       this.salaService.buscarPorId(this.idSala).subscribe(sala => {
-        // TRUQUE N:N: O backend manda objetos (sala.recursos), mas o Select quer IDs.
-        // Convertemos os objetos para um array de IDs [1, 2, 5]
         const ids = sala.recursos?.map(r => r.id) || [];
 
         this.form.patchValue({
           nome: sala.nome,
           capacidade: sala.capacidade,
           local: sala.local,
-          recursosIds: ids // O Select Multiple entende isso e marca os itens
+          recursosIds: ids
         });
       });
     }
