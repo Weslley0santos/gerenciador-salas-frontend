@@ -1,0 +1,60 @@
+<app-navigation></app-navigation>
+
+<div class="container mt-4">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Lista de Salas</mat-card-title>
+      <span class="spacer"></span>
+      <button mat-raised-button color="primary" routerLink="/salas/novo">
+        <mat-icon>add</mat-icon> Nova Sala
+      </button>
+    </mat-card-header>
+
+    <mat-card-content>
+
+      <table mat-table [dataSource]="salas" class="mat-elevation-z8 mt-3">
+
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef> ID </th>
+          <td mat-cell *matCellDef="let sala"> {{sala.id}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="nome">
+          <th mat-header-cell *matHeaderCellDef> Nome </th>
+          <td mat-cell *matCellDef="let sala"> {{sala.nome}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="capacidade">
+          <th mat-header-cell *matHeaderCellDef> Capacidade </th>
+          <td mat-cell *matCellDef="let sala"> {{sala.capacidade}} pessoas </td>
+        </ng-container>
+
+        <ng-container matColumnDef="local">
+          <th mat-header-cell *matHeaderCellDef> Local </th>
+          <td mat-cell *matCellDef="let sala"> {{sala.local}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="acoes">
+          <th mat-header-cell *matHeaderCellDef> Ações </th>
+          <td mat-cell *matCellDef="let sala">
+            <button mat-icon-button class="btn-editar" [routerLink]="['/salas/editar', sala.id]" matTooltip="Editar">
+              <mat-icon>edit</mat-icon>
+            </button>
+
+            <button mat-icon-button color="warn" (click)="deletar(sala.id!)" matTooltip="Excluir">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+
+      <div *ngIf="salas.length === 0" class="p-4 text-center text-muted">
+        Nenhuma sala cadastrada.
+      </div>
+
+    </mat-card-content>
+  </mat-card>
+</div>

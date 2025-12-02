@@ -1,1 +1,14 @@
-/* You can add global styles to this file, and also import other style files */
+/* 1. Importa o tema AZUL do Angular Material */
+@import '@angular/material/prebuilt-themes/azure-blue.css';
+
+/* 2. Configurações básicas de altura e fonte (Padrão Material) */
+html, body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+/* 3. (Opcional) Se quiser garantir que o Bootstrap carregue aqui também */
+/* @import 'bootstrap/scss/bootstrap'; */

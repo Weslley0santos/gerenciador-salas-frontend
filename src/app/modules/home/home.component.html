@@ -1,0 +1,27 @@
+<app-navigation></app-navigation>
+
+<div class="container mt-4"> <mat-card class="welcome-card">
+  <mat-card-header>
+    <mat-card-title>Bem-vindo ao Gerenciador de Salas</mat-card-title>
+    <mat-card-subtitle>Sistema de Gestão Acadêmica</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    <p class="mt-3">
+      Utilize o menu acima para acessar o cadastro de <strong>Salas</strong> e <strong>Recursos</strong>.
+    </p>
+
+    <div class="row mt-4">
+      <div class="col-md-6">
+        <button mat-raised-button color="primary" routerLink="/salas" class="full-width-btn">
+          <mat-icon>meeting_room</mat-icon> Gerenciar Salas
+        </button>
+      </div>
+      <div class="col-md-6">
+        <button mat-raised-button color="accent" routerLink="/recursos" class="full-width-btn">
+          <mat-icon>devices</mat-icon> Gerenciar Recursos
+        </button>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>
+</div>

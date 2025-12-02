@@ -1,0 +1,35 @@
+.welcome-card {
+  max-width: 800px;
+  margin: 0 auto; /* Centraliza horizontalmente */
+  padding: 20px;
+  text-align: center;
+}
+
+mat-card-title {
+  font-size: 24px;
+  margin-bottom: 10px;
+  color: #3f51b5; /* Cor primária do Indigo */
+}
+
+mat-card-subtitle {
+  font-size: 16px;
+  color: #666;
+}
+
+.full-width-btn {
+  width: 100%;
+  height: 60px; /* Botões mais altos */
+  font-size: 18px;
+  margin-bottom: 10px;
+
+  mat-icon {
+    margin-right: 8px;
+  }
+}
+
+/* Ajuste para telas pequenas */
+@media (max-width: 768px) {
+  .welcome-card {
+    margin: 10px;
+  }
+}

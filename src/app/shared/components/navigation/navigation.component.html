@@ -1,0 +1,13 @@
+<mat-toolbar color="primary">
+  <span>Gerenciador de Salas</span>
+
+  <span class="spacer"></span>
+
+  <button mat-button routerLink="/home">Início</button>
+  <button mat-button routerLink="/salas">Salas</button>
+  <button mat-button routerLink="/recursos">Recursos</button>
+
+  <button mat-icon-button (click)="logout()" title="Sair">
+    <mat-icon>logout</mat-icon>
+  </button>
+</mat-toolbar>
